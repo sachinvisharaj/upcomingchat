@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.375rem;
+        /* Military-inspired color scheme: Navy blue, bronze, and patriotic gold */
+        --background: 0.98 0.01 240;
+        --foreground: 0.15 0.02 240;
+        --card: 1 0 0;
+        --card-foreground: 0.15 0.02 240;
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0.02 240;
+        /* Navy blue primary */
+        --primary: 0.35 0.12 240;
+        --primary-foreground: 0.98 0.01 240;
+        /* Bronze secondary */
+        --secondary: 0.55 0.08 40;
+        --secondary-foreground: 0.98 0.01 40;
+        --muted: 0.94 0.01 240;
+        --muted-foreground: 0.45 0.03 240;
+        /* Patriotic gold accent */
+        --accent: 0.65 0.15 60;
+        --accent-foreground: 0.15 0.02 240;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.01 240;
+        --border: 0.88 0.02 240;
+        --input: 0.88 0.02 240;
+        --ring: 0.35 0.12 240;
+        --chart-1: 0.50 0.15 240;
+        --chart-2: 0.55 0.12 40;
+        --chart-3: 0.65 0.15 60;
+        --chart-4: 0.60 0.18 200;
+        --chart-5: 0.50 0.20 320;
+        --sidebar: 0.98 0.01 240;
+        --sidebar-foreground: 0.15 0.02 240;
+        --sidebar-primary: 0.35 0.12 240;
+        --sidebar-primary-foreground: 0.98 0.01 240;
+        --sidebar-accent: 0.94 0.01 240;
+        --sidebar-accent-foreground: 0.15 0.02 240;
+        --sidebar-border: 0.88 0.02 240;
+        --sidebar-ring: 0.35 0.12 240;
+    }
+
+    .dark {
+        /* Dark mode: Deep navy with bronze and gold accents */
+        --background: 0.12 0.03 240;
+        --foreground: 0.95 0.02 240;
+        --card: 0.16 0.03 240;
+        --card-foreground: 0.95 0.02 240;
+        --popover: 0.14 0.03 240;
+        --popover-foreground: 0.95 0.02 240;
+        /* Lighter navy for dark mode */
+        --primary: 0.55 0.15 240;
+        --primary-foreground: 0.12 0.03 240;
+        /* Bronze in dark mode */
+        --secondary: 0.50 0.10 40;
+        --secondary-foreground: 0.95 0.02 40;
+        --muted: 0.20 0.03 240;
+        --muted-foreground: 0.60 0.04 240;
+        /* Gold accent in dark mode */
+        --accent: 0.70 0.18 60;
+        --accent-foreground: 0.12 0.03 240;
+        --destructive: 0.60 0.24 25;
+        --destructive-foreground: 0.95 0.02 240;
+        --border: 0.25 0.04 240;
+        --input: 0.25 0.04 240;
+        --ring: 0.55 0.15 240;
+        --chart-1: 0.55 0.18 240;
+        --chart-2: 0.55 0.12 40;
+        --chart-3: 0.70 0.18 60;
+        --chart-4: 0.65 0.20 200;
+        --chart-5: 0.60 0.22 320;
+        --sidebar: 0.16 0.03 240;
+        --sidebar-foreground: 0.95 0.02 240;
+        --sidebar-primary: 0.55 0.15 240;
+        --sidebar-primary-foreground: 0.12 0.03 240;
+        --sidebar-accent: 0.20 0.03 240;
+        --sidebar-accent-foreground: 0.95 0.02 240;
+        --sidebar-border: 0.25 0.04 240;
+        --sidebar-ring: 0.55 0.15 240;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Military-inspired metallic edge effects */
+.metallic-edge {
+    position: relative;
+    border: 2px solid oklch(var(--border));
+    box-shadow: 
+        inset 0 1px 0 oklch(0.95 0.02 40 / 0.3),
+        inset 0 -1px 0 oklch(0.25 0.05 40 / 0.3),
+        0 2px 4px oklch(0 0 0 / 0.1);
+}
+
+.metallic-edge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        oklch(0.70 0.10 40 / 0.5) 50%, 
+        transparent);
+}
+
+.metallic-button {
+    position: relative;
+    background: linear-gradient(135deg, 
+        oklch(var(--primary)) 0%, 
+        oklch(0.30 0.10 240) 100%);
+    border: 1px solid oklch(0.45 0.15 240);
+    box-shadow: 
+        inset 0 1px 0 oklch(0.50 0.15 240 / 0.5),
+        0 2px 4px oklch(0 0 0 / 0.2);
+    transition: all 0.2s ease;
+}
+
+.metallic-button:hover {
+    background: linear-gradient(135deg, 
+        oklch(0.40 0.14 240) 0%, 
+        oklch(0.35 0.12 240) 100%);
+    box-shadow: 
+        inset 0 1px 0 oklch(0.55 0.16 240 / 0.5),
+        0 4px 8px oklch(0 0 0 / 0.3);
+}
+
+.bronze-accent {
+    background: linear-gradient(135deg, 
+        oklch(0.60 0.10 40) 0%, 
+        oklch(0.50 0.08 40) 100%);
+    border: 1px solid oklch(0.45 0.08 40);
+    box-shadow: 
+        inset 0 1px 0 oklch(0.70 0.12 40 / 0.5),
+        0 2px 4px oklch(0 0 0 / 0.2);
+}
+
+.gold-accent {
+    background: linear-gradient(135deg, 
+        oklch(0.70 0.18 60) 0%, 
+        oklch(0.60 0.15 60) 100%);
+    border: 1px solid oklch(0.55 0.15 60);
+    box-shadow: 
+        inset 0 1px 0 oklch(0.80 0.20 60 / 0.5),
+        0 2px 4px oklch(0 0 0 / 0.2);
+}
+
+.bg-grid-pattern {
+    background-image: linear-gradient(to right, oklch(var(--border)) 1px, transparent 1px),
+        linear-gradient(to bottom, oklch(var(--border)) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* Military emblem glow effect */
+.emblem-glow {
+    filter: drop-shadow(0 0 8px oklch(0.60 0.10 40 / 0.4));
+    transition: filter 0.3s ease;
+}
+
+.emblem-glow:hover {
+    filter: drop-shadow(0 0 12px oklch(0.70 0.15 60 / 0.6));
+}
+
